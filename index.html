@@ -1,0 +1,19 @@
+from pathlib import Path import zipfile, shutil, os
+base = Path("/mnt/data/aylina_invitation") base.mkdir(exist_ok=True)
+shutil.copy("/mnt/data/1000125415.png", base / "invitation_design.png") shutil.copy("/mnt/data/1000125416.png", base / "aylina_with_cake.png") shutil.copy("/mnt/data/Нурлан Насип - Туулган кун.mp3", base / "birthday_music.mp3")
+html = r'''
+Айлинанын туулган күнү 💜 *{box-sizing:border-box} body{margin:0;padding:24px 14px;background:linear-gradient(145deg,#f7efff,#e8d8f8,#fff7fb);font-family:Georgia,serif;color:#55336f;text-align:center} main{max-width:480px;margin:auto;background:#ffffffdf;border:1px solid #e5cef5;border-radius:28px;padding:18px;box-shadow:0 12px 38px #78549a30} h1{font-size:clamp(27px,7vw,38px);margin:12px 0;color:#8051a2} p{line-height:1.65} .photo{width:100%;display:block;border-radius:20px;object-fit:cover;margin:16px auto} .details{background:#f3e8fc;border-radius:18px;padding:16px;margin:18px 0;font-size:18px;line-height:2} button{border:0;border-radius:30px;padding:13px 22px;background:#9568b7;color:white;font-size:16px;cursor:pointer;box-shadow:0 5px 14px #9568b744} button:active{transform:scale(.98)} .small{font-size:14px;color:#8b70a0} 
+💜 🪻 ✨ 🪻 💜
+Сени туулган күнүмө чакырам!
+Бул өзгөчө күндү мени менен бирге белгилеп кет! 🎂
+￼ 
+Айлинанын туулган күнү
+📅 Күнү: 5-декабрь
+🕦 Убактысы: 11:30
+📍 Дареги: Бужум айылы 
+Сиздерди чыдамсыздык менен күтөбүз! 💕
+🎵 Музыканы күйгүзүү 
+Сүйүү жана жылуулук менен, Айлина 💜
+const audio=document.getElementById('music'); const btn=document.getElementById('musicBtn'); btn.addEventListener('click', async ()=>{ if(audio.paused){ try{await audio.play();btn.textContent='🔇 Музыканы өчүрүү';} catch(e){btn.textContent='Музыканы ойнотуу мүмкүн болгон жок';} }else{ audio.pause();btn.textContent='🎵 Музыканы күйгүзүү'; } }); ''' (base / "index.html").write_text(html, encoding="utf-8")
+zip_path = "/mnt/data/aylina_invitation_site.zip" with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z: for f in base.iterdir(): z.write(f, arcname=f.name)
+print(zip_path)
