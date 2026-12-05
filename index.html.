@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aylina's Birthday 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #f7efff, #e8d8f8, #fff7fb);
+  font-family: Georgia, serif;
+  color: #55336f;
+  text-align: center;
+}
+
+main {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+  background: #ffffffdf;
+  border: 1px solid #e5cef5;
+  border-radius: 28px;
+  box-shadow: 0 12px 38px #78549a30;
+}
+
+h1 {
+  color: #8051a2;
+  font-size: 32px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 20px;
+  margin: 15px 0;
+}
+
+.details {
+  background: #f3e8fc;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 18px 0;
+  font-size: 18px;
+  line-height: 2;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  background: #9568b7;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<h1>💜 You're Invited! 💜</h1>
+
+<p>Сени туулган күнүмө чакырам!</p>
+
+<img class="photo"
+src="aylina_with_cake.png"
+alt="Aylina with birthday cake">
+
+<h1>Айлинанын туулган күнү</h1>
+
+<p>
+Бул өзгөчө күндү мени менен
+бирге белгилеп кет! 🎂
+</p>
+
+<div class="details">
+📅 Күнү: 5-декабрь<br>
+🕦 Убактысы: 11:30<br>
+📍 Дареги: Бужум айылы
+</div>
+
+<p>Сиздерди чыдамсыздык менен күтөбүз! 💕</p>
+
+<button onclick="toggleMusic()">
+🎵 Музыканы күйгүзүү
+</button>
+
+<audio id="music" src="birthday_music.mp3" loop></audio>
+
+<p>With love, Aylina 💜</p>
+
+</main>
+
+<script>
+function toggleMusic() {
+  const music = document.getElementById("music");
+
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+</script>
+
+</body>
+</html>
